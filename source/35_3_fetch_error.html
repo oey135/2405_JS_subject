@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3. 패치 에러</title>
+</head>
+
+<body>
+    <button onclick="getPosts1()">조회 1</button>
+    <button onclick="getPosts2()">조회 2</button>
+
+    <script>
+        function getPosts1() {
+            fetch("http://localhost:3000/posts")
+                .then((response) => response.json())
+                .then((json) => {
+                    console.log(json);
+                });
+            console.log("하이");
+        }
+        // 비동기 fetch를 쓴다고 하더라도 반드시 순서를 지켜야 하는 경우 => async/await를 사용한다.
+        async function getPosts2() {
+            const response1 = await fetch("http://localhost:3000/posts");
+            const json1 = await response1.json();
+
+            const response2 = await fetch("http://localhost:3000/posts");
+            const json2 = await response2.json();
+            // ^^ 이 위의 것은 순서대로 진행될 것.
+
+            console.log(json2);
+            console.log(json1);
+            console.log("hi~~");
+
+
+        }
+    </script>
+</body>
+
+</html>

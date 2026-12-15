@@ -4,137 +4,244 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>동아리 신청하기</title>
-
+    <title>겨울 동아리 신청하기</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
         }
 
         body {
-            font-family: 'Pretendard', sans-serif;
-            background: #f5f5fa;
+            font-family: 'Noto Sans KR', sans-serif;
             min-height: 100vh;
+            background: linear-gradient(180deg, #0b192c 0%, #1e3e62 55%, #4a7096 100%);
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+            color: #fff;
         }
 
-        .container {
+        /* 1. 상단 줄로 연결된 트리 장식 (Garland) */
+        .garland-container {
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
-            max-width: 440px;
-            background: #ffffff;
-            padding: 40px 32px;
+            height: 110px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .garland-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 1;
+                filter: drop-shadow(0 0 6px currentColor);
+            }
+
+            50% {
+                opacity: 0.4;
+                filter: none;
+            }
+        }
+
+        .bulb-red {
+            fill: #ff4d4d;
+            color: #ff4d4d;
+            animation: twinkle 1.8s infinite ease-in-out;
+        }
+
+        .bulb-yellow {
+            fill: #ffd700;
+            color: #ffd700;
+            animation: twinkle 2.2s infinite ease-in-out 0.5s;
+        }
+
+        .bulb-blue {
+            fill: #4da6ff;
+            color: #4da6ff;
+            animation: twinkle 2s infinite ease-in-out 1s;
+        }
+
+        /* 2. 내리는 눈 컨테이너 */
+        #snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.85;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) translateX(20px);
+            }
+        }
+
+        /* 3. 메인 신청 카드 */
+        .form-card {
+            position: relative;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
             border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(30, 20, 80, 0.08);
+            padding: 36px 32px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            margin-bottom: 60px;
         }
 
-        .header {
-            margin-bottom: 32px;
-        }
-
-        .header .tag {
-            display: inline-block;
-            background: #f0edff;
-            color: #7055e8;
-            font-size: 12px;
-            font-weight: 700;
-            padding: 7px 12px;
-            border-radius: 20px;
-            margin-bottom: 16px;
-        }
-
-        h2 {
-            font-size: 26px;
-            font-weight: 800;
-            color: #222233;
-            margin-bottom: 10px;
-        }
-
-        .description {
-            font-size: 14px;
-            color: #9292a3;
-            line-height: 1.6;
-        }
-
-        .form-group {
+        .form-card h2 {
+            text-align: center;
+            font-size: 1.6rem;
             margin-bottom: 24px;
-        }
-
-        label {
-            display: block;
-            font-size: 14px;
             font-weight: 700;
-            color: #333344;
-            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
         }
 
-        input,
-        select {
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #e2eef8;
+        }
+
+        .input-group input,
+        .input-group select {
             width: 100%;
-            height: 52px;
-            padding: 0 16px;
-            border: 1px solid #e5e5ed;
+            padding: 12px 14px;
             border-radius: 10px;
-            background: #fafafe;
-            font-size: 14px;
-            color: #333344;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.9);
+            color: #1e293b;
+            font-size: 0.95rem;
+            font-family: inherit;
             outline: none;
             transition: all 0.2s ease;
         }
 
-        input::placeholder {
-            color: #b5b5c2;
-        }
-
-        input:focus,
-        select:focus {
-            border-color: #8065ee;
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.35);
             background: #ffffff;
-            box-shadow: 0 0 0 3px rgba(128, 101, 238, 0.12);
         }
 
-        button {
+        #applyBtn {
             width: 100%;
-            height: 54px;
-            border: none;
-            border-radius: 10px;
-            background: #7659e8;
-            color: #ffffff;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s ease;
+            padding: 14px;
             margin-top: 8px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #d9383a 0%, #a82022 100%);
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(217, 56, 58, 0.4);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
 
-        button:hover {
-            background: #6244d4;
+        #applyBtn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(118, 89, 232, 0.25);
+            box-shadow: 0 6px 16px rgba(217, 56, 58, 0.55);
         }
 
-        button:active {
+        #applyBtn:active {
             transform: translateY(0);
         }
 
-        .footer {
-            margin-top: 24px;
-            text-align: center;
-            font-size: 12px;
-            color: #aaaaB8;
+        /* 4. 하단 쌓인 눈 언덕 (배경 레이어) */
+        .snow-ground-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 180px;
+            z-index: 12;
+            pointer-events: none;
         }
 
-        @media (max-width: 480px) {
-            .container {
-                padding: 32px 24px;
+        .snow-ground-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 5. 독립된 눈사람 레이어 (확대/축소 시 잘림 방지) */
+        .snowman-wrapper {
+            position: fixed;
+            bottom: 35px;
+            /* 앞쪽 눈 언덕에 자연스럽게 파묻히는 높이 */
+            right: 12%;
+            width: 180px;
+            height: 190px;
+            z-index: 14;
+            /* 뒤쪽 언덕(12)과 앞쪽 언덕(16) 사이에 배치 */
+            pointer-events: none;
+        }
+
+        /* 앞쪽 눈 언덕 (눈사람 하단을 덮어주는 레이어) */
+        .snow-front-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 140px;
+            z-index: 16;
+            pointer-events: none;
+        }
+
+        /* 모바일 및 작은 화면 대응 */
+        @media (max-width: 768px) {
+            .form-card {
+                margin-bottom: 130px;
+                padding: 28px 22px;
             }
 
-            h2 {
-                font-size: 23px;
+            .snowman-wrapper {
+                right: 5%;
+                bottom: 25px;
+                width: 140px;
+                height: 150px;
+            }
+
+            .snow-ground-container {
+                height: 140px;
+            }
+
+            .snow-front-container {
+                height: 105px;
             }
         }
     </style>
@@ -142,45 +249,213 @@
 
 <body>
 
-    <div class="container">
+    <!-- 상단 트리 장식 -->
+    <div class="garland-container" aria-hidden="true">
+        <svg class="garland-svg" viewBox="0 0 1200 110" preserveAspectRatio="none">
+            <path d="M-20,0 Q300,85 600,15 Q900,85 1220,0" fill="none" stroke="#1b4332" stroke-width="18"
+                stroke-linecap="round" />
+            <path d="M-20,0 Q300,85 600,15 Q900,85 1220,0" fill="none" stroke="#2d6a4f" stroke-width="12"
+                stroke-dasharray="6 8" stroke-linecap="round" />
+            <path d="M-20,0 Q300,85 600,15 Q900,85 1220,0" fill="none" stroke="#40916c" stroke-width="5"
+                stroke-dasharray="3 12" stroke-linecap="round" />
 
-        <div class="header">
-            <span class="tag">CLUB APPLICATION</span>
-            <h2>동아리 신청하기</h2>
-            <p class="description">
-                관심 있는 동아리를 선택하고<br>
-                나만의 새로운 활동을 시작해 보세요!
-            </p>
+            <circle cx="120" cy="30" r="6" class="bulb-red" />
+            <circle cx="210" cy="43" r="5" class="bulb-yellow" />
+            <circle cx="300" cy="48" r="6" class="bulb-blue" />
+            <circle cx="390" cy="43" r="5" class="bulb-red" />
+            <circle cx="480" cy="30" r="6" class="bulb-yellow" />
+
+            <circle cx="600" cy="18" r="7" fill="#d9383a" />
+            <circle cx="592" cy="23" r="4" fill="#ff4d4d" />
+            <circle cx="608" cy="23" r="4" fill="#ff4d4d" />
+
+            <circle cx="720" cy="30" r="6" class="bulb-blue" />
+            <circle cx="810" cy="43" r="5" class="bulb-red" />
+            <circle cx="900" cy="48" r="6" class="bulb-yellow" />
+            <circle cx="990" cy="43" r="5" class="bulb-blue" />
+            <circle cx="1080" cy="30" r="6" class="bulb-red" />
+        </svg>
+    </div>
+
+    <!-- 눈 내리는 배경 -->
+    <div id="snow-container" aria-hidden="true"></div>
+
+    <!-- 동아리 신청 폼 -->
+    <div class="form-card">
+        <h2>동아리 신청하기</h2>
+        <div class="input-group">
+            <label for="student_name">학생이름</label>
+            <input type="text" name="student_name" id="student_name" placeholder="이름을 입력하세요...">
         </div>
-
-        <div class="form-group">
-            <label for="student_name">학생 이름</label>
-            <input type="text" name="student_name" id="student_name" placeholder="이름을 입력하세요">
-        </div>
-
-        <div class="form-group">
-            <label for="club_select">동아리 선택</label>
-            <select name="club_select" id="club_select">
+        <div class="input-group">
+            <label for="clubSelect">동아리 선택</label>
+            <select name="clubSelect" id="clubSelect">
             </select>
         </div>
+        <button id="applyBtn">신청제출</button>
+    </div>
 
-        <button id="applyBtn">신청 제출하기 →</button>
+    <!-- 1) 뒤쪽 쌓인 눈 언덕 -->
+    <div class="snow-ground-container" aria-hidden="true">
+        <svg class="snow-ground-svg" viewBox="0 0 1200 180" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="snowHillBack" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#cbd5e1" />
+                    <stop offset="100%" stop-color="#94a3b8" />
+                </linearGradient>
+            </defs>
+            <path d="M0,70 Q320,10 680,65 T1200,45 L1200,180 L0,180 Z" fill="url(#snowHillBack)" />
+        </svg>
+    </div>
 
-        <p class="footer">
-            CLUB APPLICATION · JOIN US
-        </p>
+    <!-- 2) 독립된 눈사람 SVG (viewBox 상단 여백을 넉넉히 확보해 모자 잘림 해결) -->
+    <div class="snowman-wrapper" aria-hidden="true">
+        <svg viewBox="-85 -95 170 185" width="100%" height="100%" style="overflow: visible;">
+            <!-- 나뭇가지 팔 (왼쪽) -->
+            <path d="M-28,12 L-68,-8 M-52,-1 L-64,-16 M-56,-3 L-72,2" stroke="#4a3525" stroke-width="3.5"
+                stroke-linecap="round" fill="none" />
+            <!-- 나뭇가지 팔 (오른쪽) -->
+            <path d="M28,12 L68,-10 M52,-2 L62,-18 M56,-4 L73,-1" stroke="#4a3525" stroke-width="3.5"
+                stroke-linecap="round" fill="none" />
 
+            <!-- 눈사람 몸통 -->
+            <circle cx="0" cy="48" r="38" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+            <circle cx="0" cy="10" r="28" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+
+            <!-- 석탄 단추 -->
+            <circle cx="2" cy="6" r="3.5" fill="#1e293b" />
+            <circle cx="1" cy="19" r="3.8" fill="#1e293b" />
+
+            <!-- 검은 목도리 -->
+            <path d="M-22,-11 Q0,-3 22,-11 L24,-3 Q0,5 -24,-3 Z" fill="#1e293b" />
+            <path d="M10,-6 L18,34 L27,32 L20,-8 Z" fill="#0f172a" />
+            <path d="M13,-5 L20,31" stroke="#334155" stroke-width="1.5" stroke-dasharray="3 3" />
+
+            <!-- 눈사람 머리 -->
+            <circle cx="0" cy="-28" r="21" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+
+            <!-- 석탄 눈 -->
+            <circle cx="-7" cy="-32" r="2.8" fill="#1e293b" />
+            <circle cx="7" cy="-32" r="2.8" fill="#1e293b" />
+
+            <!-- 당근 코 -->
+            <polygon points="0,-28 16,-25 0,-23" fill="#f97316" />
+
+            <!-- 석탄 입 -->
+            <circle cx="-9" cy="-21" r="2.2" fill="#1e293b" />
+            <circle cx="-3" cy="-19" r="2.2" fill="#1e293b" />
+            <circle cx="3" cy="-19" r="2.2" fill="#1e293b" />
+            <circle cx="9" cy="-21" r="2.2" fill="#1e293b" />
+
+            <!-- 노란 파이프 -->
+            <path d="M8,-20 L18,-15" stroke="#3f2e21" stroke-width="2.5" stroke-linecap="round" />
+            <rect x="16" y="-20" width="7" height="8" rx="1.5" fill="#eab308" />
+
+            <!-- 검은 실크햇 (모자) -->
+            <ellipse cx="0" cy="-46" rx="26" ry="5" fill="#1e293b" />
+            <rect x="-16" y="-69" width="32" height="23" rx="2" fill="#0f172a" />
+            <rect x="-16" y="-51" width="32" height="4" fill="#334155" />
+
+            <!-- 모자 위 호랑가시나무 잎 & 열매 -->
+            <path d="M-15,-48 Q-22,-53 -17,-57 Q-11,-54 -13,-48 Z" fill="#15803d" />
+            <path d="M-12,-47 Q-8,-55 -3,-52 Q-6,-47 -12,-47 Z" fill="#166534" />
+            <circle cx="-13" cy="-49" r="2.3" fill="#dc2626" />
+            <circle cx="-10" cy="-51" r="2" fill="#ef4444" />
+        </svg>
+    </div>
+
+    <!-- 3) 앞쪽 쌓인 눈 언덕 (눈사람 아랫부분을 자연스럽게 덮음) -->
+    <div class="snow-front-container" aria-hidden="true">
+        <svg class="snow-ground-svg" viewBox="0 0 1200 140" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="snowHillFront" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
+            </defs>
+            <path d="M0,45 Q380,95 780,45 T1200,60 L1200,140 L0,140 Z" fill="url(#snowHillFront)" />
+        </svg>
     </div>
 
     <script>
-        // id 갖고오기
-        const studentName = document.getElementById("studnet_name").innerHTML;
-        const clubSelect = document.getElementById("club_select").innerHTML;
-        const applyBtn = document.getElementById("applyBtn").innerHTML;
+        const snowContainer = document.getElementById('snow-container');
+        const snowflakeCount = 45;
 
+        for (let i = 0; i < snowflakeCount; i++) {
+            const flake = document.createElement('div');
+            flake.classList.add('snowflake');
 
+            const size = Math.random() * 5 + 3;
+            flake.style.width = `${size}px`;
+            flake.style.height = `${size}px`;
+            flake.style.left = `${Math.random() * 100}vw`;
+            flake.style.opacity = Math.random() * 0.6 + 0.3;
+
+            const duration = Math.random() * 6 + 6;
+            const delay = Math.random() * 8;
+            flake.style.animationDuration = `${duration}s`;
+            flake.style.animationDelay = `-${delay}s`;
+
+            snowContainer.appendChild(flake);
+        }
+
+        //DOM과 스크립트 연동 => ID 가져오기
+        const studentName = document.getElementById("student_name")
+        const clubSelect = document.getElementById("clubSelect");
+        const applyBtn = document.getElementById("applyBtn")
+
+        //전역변수
+        const url = "http://localhost:3000";
+
+        //이벤트 핸들러
+        applyBtn.addEventListener("click", () => {
+            applyAction()
+        })
+
+        //1. 동적 페이지 로딩 함수
+        loadPage();
+        function loadPage() {
+            let trTags = ["<option value = ''>--- 동아리를 입력하세요 ---</option>"]
+            //club.json 데이터베이스 조회
+            //조회 시 옵션 생략
+            fetch(url + "/clubs")
+                .then((response) => response.json())
+                //화면에 렌더링 (배열선언, push, innerHTML, join)
+                .then((clubs) => clubs.forEach((club) => {
+                    trTags.push(`<option value = '${club.name}'> ${club.name}</option>`)
+                    clubSelect.innerHTML = trTags.join("")
+                }))
+
+        }
+
+        function clearForm() {
+            studentName.value = "";
+            clubSelect.selectedIndex = 0;
+        }
+        function validationCheck() {
+            if (!studentName.value.trim() || !clubSelect.value.trim()) {
+                alert("이름과 동아리를 모두 입력해주세요")
+                return true;
+            }
+        }
+
+        function applyAction() {
+            // 예외처리 / 이름이나 동아리가 입력되지 않았을 때
+            if (validationCheck()) {
+                return;
+            }
+
+            const date = new Date();
+            const newData = { name: studentName.value, club: clubSelect.value, created_at: date.toLocaleString() }
+            fetch(url + "/clubs_add", { method: "POST", body: JSON.stringify(newData), headers: { "content-type": "application/json" } })
+                .then((response) => response.json())
+                .then((json) => {
+                    alert(`${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()} 이름 : ${json.name}, 동아리 : ${json.club} 신청 완료되었습니다`)
+                    console.log(`${json.created_at}`)
+                    clearForm()
+                })
+        }
     </script>
-
 </body>
 
 </html>
